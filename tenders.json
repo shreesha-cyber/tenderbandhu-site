@@ -1,0 +1,10 @@
+{
+  "updated": null,
+  "sources": [
+    {"id": "gem", "name": "GeM (Government e-Marketplace)", "url": "https://bidplus.gem.gov.in/all-bids", "what": "open bids and reverse auctions on GeM."},
+    {"id": "cppp", "name": "Central Public Procurement Portal (CPPP)", "url": "https://eprocure.gov.in/cppp/latestactivetendersnew/mmpdata", "what": "latest active tenders of central and state bodies."},
+    {"id": "jharkhand", "name": "Jharkhand e-tender", "url": "https://jharkhandtenders.gov.in", "what": "latest tenders of Jharkhand government departments."},
+    {"id": "coalindia", "name": "CCL / Coal India e-procurement", "url": "https://coalindiatenders.nic.in", "what": "latest tenders of Central Coalfields Limited (CCL) and other Coal India companies."}
+  ],
+  "tenders": []
+}

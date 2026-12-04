@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily tender updates | TenderBandhu</title>
+<meta name="description" content="Daily list of new government tenders from GeM, CPPP, Jharkhand e-tender and CCL / Coal India portals, with closing dates. Filter by portal, state and keyword.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root{--blue:#1257e6;--orange:#ff7a00;--sun:#ffc43d;--green:#00a86b;--red:#e5484d;--ink:#1d2433;--muted:#4f5a6e;--line:#e2e8f5;--bg:#fff7ea}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);line-height:1.55;background:#fff}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.draft{background:#fff3cd;color:#664d03;text-align:center;font-size:14px;padding:6px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--blue);font-weight:800;font-size:20px}
+.brand img{width:36px;height:36px}
+nav a{margin-left:18px;text-decoration:none;color:var(--ink);font-size:15px}
+nav a.cta{background:var(--orange);color:#fff;padding:8px 14px;border-radius:6px;font-weight:600}
+.hero{background:linear-gradient(120deg,#1257e6 0%,#1e88ff 55%,#00b8d9 100%);color:#fff;padding:40px 0}
+.hero h1{margin:0 0 8px;font-size:32px}
+.hero h1 span{color:var(--sun)}
+.hero p{margin:0;color:#f2f8ff;max-width:720px}
+.updated{display:inline-block;margin-top:14px;background:rgba(255,255,255,.22);padding:4px 12px;border-radius:20px;font-size:14px}
+.filters{background:var(--bg);padding:18px 0;border-bottom:1px solid var(--line)}
+.filters .wrap{display:grid;gap:10px;grid-template-columns:2fr 1fr 1fr 1fr}
+.filters input,.filters select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.count{color:var(--muted);font-size:14px;margin:18px 0 8px}
+.list{display:grid;gap:12px;margin-bottom:40px}
+.t{border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:10px;padding:14px 16px;background:#fff}
+.t.gem{border-left-color:var(--orange)}.t.jh{border-left-color:var(--green)}.t.ccl{border-left-color:#7a4cff}
+.t h3{margin:0 0 4px;font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:12px;background:#eef4ff;color:var(--blue)}
+.close{font-weight:700;color:var(--ink)}
+.close.soon{color:var(--red)}
+.t .act{margin-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+.t .act a{font-size:14px;font-weight:600;text-decoration:none}
+.t .act a.help{background:var(--orange);color:#fff;padding:4px 10px;border-radius:6px}
+.empty{border:2px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted);margin:24px 0}
+.sources{background:var(--bg);padding:32px 0}
+.sources h2{margin:0 0 8px;color:var(--blue);font-size:22px}
+.sources ul{margin:0;padding-left:20px}
+.note{font-size:14px;color:var(--muted)}
+footer{background:#0b3fb0;color:#e6efff;padding:24px 0;font-size:14px}
+@media(max-width:720px){.filters .wrap{grid-template-columns:1fr 1fr}nav a:not(.cta){display:none}.hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="draft">Tender updates start soon. The list fills in once the daily update runs.</div>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.svg" alt="">TenderBandhu</a>
+  <nav><a href="index.html#services">Services</a><a href="index.html#fees">Fees</a><a href="tenders.html">Tender updates</a><a class="cta" href="https://wa.me/917004813119">Get help</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Daily tender updates, <span>in one place.</span></h1>
+  <p>New government tenders from GeM, the Central Public Procurement Portal, Jharkhand e-tender and CCL / Coal India. Updated every morning. Find a tender you like, then WhatsApp us and we file the bid for you.</p>
+  <span class="updated" id="updated">Last updated: not yet</span>
+</div></div>
+
+<div class="filters"><div class="wrap">
+  <input id="q" type="search" placeholder="Search: item, work, department, place">
+  <select id="src"><option value="">All portals</option></select>
+  <select id="state"><option value="">All states</option></select>
+  <select id="days">
+    <option value="">Any closing date</option>
+    <option value="3">Closes in 3 days</option>
+    <option value="7">Closes in 7 days</option>
+    <option value="15">Closes in 15 days</option>
+  </select>
+</div></div>
+
+<div class="wrap">
+  <div class="count" id="count"></div>
+  <div class="list" id="list"></div>
+</div>
+
+<section class="sources"><div class="wrap">
+  <h2>Where these tenders come from</h2>
+  <p class="note">We list only tenders that the portals show to the public. Always read the full tender document on the portal before you bid. The portal's version is the final one.</p>
+  <ul id="srclist"></ul>
+</div></section>
+
+<footer><div class="wrap">
+  <p>TenderBandhu is a service of Flyingfox Retail and Consultancy Services Private Limited, H.No. 123, Road No. 1, Basant Vihar, Sahjanand Chowk, Harmu Road, Ranchi, Jharkhand 834002. CIN: U52511JH2016PTC008750. GSTIN: 20AACCF8146M2ZK.</p>
+  <p>We are a private service provider. This is not a government website. We have no link with GeM, CPPP, CCL, Coal India or the Government of Jharkhand.</p>
+</div></footer>
+
+<script>
+const SRC_CLASS={gem:"gem",jharkhand:"jh",ccl:"ccl",coalindia:"ccl"};
+const fmtDate=d=>d?new Date(d).toLocaleString("en-IN",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",timeZone:"Asia/Kolkata"}):"";
+const fmtINR=n=>n==null?"":"₹"+Number(n).toLocaleString("en-IN");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||"")?u:"#";
+let DATA={updated:null,sources:[],tenders:[]};
+
+function render(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const src=document.getElementById("src").value;
+  const st=document.getElementById("state").value;
+  const days=+document.getElementById("days").value||0;
+  const now=Date.now();
+  const rows=DATA.tenders.filter(t=>{
+    const close=t.closing?new Date(t.closing).getTime():0;
+    if(close&&close<now)return false;
+    if(src&&t.source!==src)return false;
+    if(st&&t.state!==st)return false;
+    if(days&&(!close||close-now>days*864e5))return false;
+    if(q&&!(`${t.title} ${t.organisation} ${t.location} ${t.category} ${t.ref}`.toLowerCase().includes(q)))return false;
+    return true;
+  }).sort((a,b)=>new Date(a.closing||0)-new Date(b.closing||0));
+  const srcName=id=>(DATA.sources.find(s=>s.id===id)||{}).name||id;
+  document.getElementById("count").textContent=DATA.tenders.length?`${rows.length} open tenders`:"";
+  const list=document.getElementById("list");
+  if(!DATA.tenders.length){list.innerHTML='<div class="empty"><b>No tenders yet.</b><br>The list fills in after the first daily update.</div>';return}
+  if(!rows.length){list.innerHTML='<div class="empty">No tender matches these filters.</div>';return}
+  list.innerHTML=rows.map(t=>{
+    const close=t.closing?new Date(t.closing).getTime():0;
+    const soon=close&&close-now<3*864e5;
+    return `<div class="t ${SRC_CLASS[t.source]||""}">
+      <h3>${esc(t.title)}</h3>
+      <div class="meta">
+        <span class="tag">${esc(srcName(t.source))}</span>
+        ${t.organisation?`<span>${esc(t.organisation)}</span>`:""}
+        ${t.location?`<span>${esc(t.location)}</span>`:""}
+        ${t.category?`<span>${esc(t.category)}</span>`:""}
+        ${t.value_inr!=null?`<span>Value: ${fmtINR(t.value_inr)}</span>`:""}
+        ${t.emd_inr!=null?`<span>EMD: ${fmtINR(t.emd_inr)}</span>`:""}
+      </div>
+      <div class="meta">
+        ${t.ref?`<span>Ref: ${esc(t.ref)}</span>`:""}
+        ${t.published?`<span>Published: ${fmtDate(t.published)}</span>`:""}
+        <span class="close ${soon?"soon":""}">Closes: ${fmtDate(t.closing)||"see portal"}</span>
+      </div>
+      <div class="act">
+        <a href="${safeUrl(t.link)}" target="_blank" rel="noopener">Open on portal</a>
+        <a class="help" href="https://wa.me/917004813119?text=${encodeURIComponent("Help me bid: "+(t.ref||t.title))}" target="_blank" rel="noopener">Help me bid</a>
+      </div>
+    </div>`}).join("");
+}
+
+function fill(){
+  document.getElementById("updated").textContent=DATA.updated?"Last updated: "+fmtDate(DATA.updated):"Last updated: not yet";
+  const src=document.getElementById("src"),st=document.getElementById("state");
+  DATA.sources.forEach(s=>src.insertAdjacentHTML("beforeend",`<option value="${esc(s.id)}">${esc(s.name)}</option>`));
+  [...new Set(DATA.tenders.map(t=>t.state).filter(Boolean))].sort().forEach(s=>st.insertAdjacentHTML("beforeend",`<option>${esc(s)}</option>`));
+  document.getElementById("srclist").innerHTML=DATA.sources.map(s=>`<li><b>${esc(s.name)}</b>: ${esc(s.what)} <a href="${safeUrl(s.url)}" target="_blank" rel="noopener">Open portal</a></li>`).join("");
+  render();
+}
+["q","src","state","days"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+fetch("tenders.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{DATA=d;fill()}).catch(()=>fill());
+</script>
+</body>
+</html>
