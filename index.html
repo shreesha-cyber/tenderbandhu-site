@@ -302,13 +302,25 @@
   const waBtn = document.getElementById('waBtn');
   const cbBtn = document.getElementById('cbBtn');
   const statusEl = document.getElementById('formStatus');
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycby5eQMoCFW7o2mPdLQkRwd1xIOKuTqAcas-rWC_UST-Z1faHUK8xps8FK8HDajDp8tGMg/exec';
   const v = id => document.getElementById(id).value.trim();
+  const logToSheet = (channel) => {
+    const params = new URLSearchParams({
+      name: v('n'),
+      phone: v('p'),
+      firm: v('f'),
+      service: v('s'),
+      message: channel === 'WhatsApp' ? ('[WhatsApp] ' + (v('m') || '')).trim() : v('m')
+    });
+    return fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: params }).catch(() => {});
+  };
   const buildWaUrl = () => {
     const t = `Hi TenderBandhu, I am ${v('n')}${v('f') ? ' from ' + v('f') : ''}${v('p') ? ' (Phone: ' + v('p') + ')' : ''}. I need help with: ${v('s')}.${v('m') ? ' ' + v('m') : ''}`;
     return 'https://wa.me/919264440314?text=' + encodeURIComponent(t);
   };
   waBtn.addEventListener('click', () => {
     if (!v('n')) { document.getElementById('n').reportValidity(); return; }
+    logToSheet('WhatsApp');
     window.open(buildWaUrl(), '_blank', 'noopener');
   });
   f.addEventListener('submit', async e => {
@@ -322,12 +334,14 @@
     const timer = setTimeout(() => ctrl.abort(), 12000);
     try {
       const fd = new FormData(f);
+      const sheetPromise = logToSheet('Callback');
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         body: fd,
         signal: ctrl.signal
       });
       const data = await res.json();
+      await sheetPromise;
       if (!res.ok || !data.success) throw new Error(data.message || 'submit_failed');
       statusEl.className = 'form-status ok';
       statusEl.textContent = 'Thank you! We received your details and will call you back during working hours (Mon–Sat, 10 AM to 6 PM).';
