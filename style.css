@@ -495,3 +495,11 @@ body{font-size:16.5px}
   .trustbar .it{font-size:13.5px}
 }
 @media (max-width:600px) and (prefers-reduced-motion:reduce){.marquee-track span:nth-child(n+6){display:none}}
+
+/* follow us */
+.follow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:900px;margin:0 auto}
+.fcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 18px;background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);text-decoration:none;color:var(--navy);text-align:center}
+.fcard:hover b{text-decoration:underline}
+.fcard img{width:160px;height:160px;border-radius:8px}
+.fcard b{font-size:18px}
+.fcard span{font-size:13.5px;color:var(--muted);word-break:break-all}
