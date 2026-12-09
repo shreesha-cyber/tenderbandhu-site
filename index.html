@@ -238,8 +238,12 @@
       <div class="i"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Hours</b><span>Monday to Saturday, 10 AM to 6 PM</span></div></div>
     </div>
     <form class="form rv" id="waform">
-      <h3>Send your enquiry</h3>
-      <p class="note">Fill in your details and send directly on WhatsApp or by email—we reply during working hours (Mon–Sat, 10 AM to 6 PM).</p>
+      <h3>Request a callback or WhatsApp us</h3>
+      <p class="note">Submit your details right here for a callback during working hours, or tap WhatsApp to message us directly.</p>
+      <input type="hidden" name="access_key" value="8fe8baea-9185-4f2e-a33a-edd32eee4f42">
+      <input type="hidden" name="subject" value="New enquiry from tenderbandhu.in">
+      <input type="hidden" name="from_name" value="TenderBandhu Website">
+      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <div class="two">
         <div><label for="n">Your name *</label><input id="n" name="name" autocomplete="name" required></div>
         <div><label for="p">Phone / WhatsApp *</label><input id="p" name="phone" type="tel" autocomplete="tel" placeholder="+91 98XXXXXXXX" required></div>
@@ -252,8 +256,8 @@
       </div>
       <label for="m">Message</label><textarea id="m" name="message" rows="3" placeholder="Bid number, what you sell, or your question"></textarea>
       <div class="form-actions">
-        <button class="btn btn-wa" type="submit" id="waBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>Send on WhatsApp</button>
-        <button class="btn btn-orange" type="button" id="mailBtn">Send by Email</button>
+        <button class="btn btn-orange" type="submit" id="cbBtn">Request a callback</button>
+        <button class="btn btn-wa" type="button" id="waBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>Send on WhatsApp</button>
       </div>
       <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
     </form>
@@ -295,30 +299,47 @@
 <script>
 {
   const f = document.getElementById('waform');
-  const mailBtn = document.getElementById('mailBtn');
+  const waBtn = document.getElementById('waBtn');
+  const cbBtn = document.getElementById('cbBtn');
   const statusEl = document.getElementById('formStatus');
   const v = id => document.getElementById(id).value.trim();
   const buildWaUrl = () => {
     const t = `Hi TenderBandhu, I am ${v('n')}${v('f') ? ' from ' + v('f') : ''}${v('p') ? ' (Phone: ' + v('p') + ')' : ''}. I need help with: ${v('s')}.${v('m') ? ' ' + v('m') : ''}`;
     return 'https://wa.me/919264440314?text=' + encodeURIComponent(t);
   };
-  const buildMailUrl = () => {
-    const subj = `TenderBandhu enquiry: ${v('s')} - ${v('n')}`;
-    const body = `Name: ${v('n')}\nPhone: ${v('p')}\nFirm: ${v('f') || '-'}\nService: ${v('s')}\nMessage: ${v('m') || '-'}`;
-    return 'mailto:tenderbandhu@flyingfoxretail.in?cc=tenderbandhu@gmail.com&subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
-  };
-  f.addEventListener('submit', e => {
+  waBtn.addEventListener('click', () => {
+    if (!v('n')) { document.getElementById('n').reportValidity(); return; }
+    window.open(buildWaUrl(), '_blank', 'noopener');
+  });
+  f.addEventListener('submit', async e => {
     e.preventDefault();
     if (!f.reportValidity()) return;
-    window.open(buildWaUrl(), '_blank', 'noopener');
-    statusEl.className = 'form-status ok';
-    statusEl.textContent = 'WhatsApp opened with your enquiry ready. Just tap Send there.';
-  });
-  mailBtn.addEventListener('click', () => {
-    if (!f.reportValidity()) return;
-    window.location.href = buildMailUrl();
-    statusEl.className = 'form-status ok';
-    statusEl.innerHTML = 'Opening your email app addressed to <strong>tenderbandhu@flyingfoxretail.in</strong> (CC: tenderbandhu@gmail.com). You can also call <a href="tel:+919264440314">+91 92644 40314</a>.';
+    statusEl.className = 'form-status';
+    statusEl.textContent = '';
+    cbBtn.disabled = true;
+    cbBtn.textContent = 'Sending...';
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 12000);
+    try {
+      const fd = new FormData(f);
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: fd,
+        signal: ctrl.signal
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || 'submit_failed');
+      statusEl.className = 'form-status ok';
+      statusEl.textContent = 'Thank you! We received your details and will call you back during working hours (Mon–Sat, 10 AM to 6 PM).';
+      f.reset();
+    } catch {
+      statusEl.className = 'form-status err';
+      statusEl.innerHTML = 'Could not send right now. Please tap <a href="' + buildWaUrl() + '" target="_blank" rel="noopener">Send on WhatsApp</a> or call <a href="tel:+919264440314">+91 92644 40314</a>.';
+    } finally {
+      clearTimeout(timer);
+      cbBtn.disabled = false;
+      cbBtn.textContent = 'Request a callback';
+    }
   });
 }
 </script>
