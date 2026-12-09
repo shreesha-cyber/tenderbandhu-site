@@ -557,10 +557,11 @@ body{font-size:16.5px}
 .fcard b{font-size:18px}
 .fcard span{font-size:13.5px;color:var(--muted);word-break:break-all}
 
-/* testimonials (ready for real client quotes) */
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tquote{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
-.tquote p{margin:0;color:var(--ink);font-size:15.5px;line-height:1.55}
+/* testimonials */
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tquote{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 14px 30px -24px rgba(10,31,77,.35)}
+.tquote .stars{color:var(--orange);font-size:16px;letter-spacing:2px;line-height:1}
+.tquote p{margin:0;color:var(--ink);font-size:15.5px;line-height:1.6}
 .tquote .who-meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-.tquote .who-meta b{display:block;color:var(--navy);font-size:15px}
-@media (max-width:860px){.tgrid{grid-template-columns:1fr}}
+.tquote .who-meta b{display:block;color:var(--navy);font-size:15.5px}
+@media (max-width:760px){.tgrid{grid-template-columns:1fr}}
