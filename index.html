@@ -237,12 +237,14 @@
       <div class="i"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Office</b><span>H.No. 123, Road No. 1, Basant Vihar, Sahjanand Chowk, Harmu Road, Ranchi, Jharkhand 834002</span></div></div>
       <div class="i"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Hours</b><span>Monday to Saturday, 10 AM to 6 PM</span></div></div>
     </div>
-    <form class="form rv" id="waform" action="https://formsubmit.co/tenderbandhu@flyingfoxretail.in" method="POST">
+    <form class="form rv" id="waform" action="https://formsubmit.co/tenderbandhu@gmail.com" method="POST">
       <h3>Request a callback or WhatsApp us</h3>
       <p class="note">Leave your details for a callback during working hours, or open WhatsApp with your message pre-filled.</p>
-      <input type="hidden" name="_cc" value="tenderbandhu@gmail.com">
+      <input type="hidden" name="_cc" value="tenderbandhu@flyingfoxretail.in">
       <input type="hidden" name="_subject" value="New enquiry from tenderbandhu.in">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://tenderbandhu.in/?sent=1#contact">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <div class="two">
         <div><label for="n">Your name *</label><input id="n" name="name" autocomplete="name" required></div>
@@ -307,42 +309,20 @@
     const t = `Hi TenderBandhu, I am ${v('n')}${v('f') ? ' from ' + v('f') : ''}${v('p') ? ' (Phone: ' + v('p') + ')' : ''}. I need help with: ${v('s')}.${v('m') ? ' ' + v('m') : ''}`;
     return 'https://wa.me/919264440314?text=' + encodeURIComponent(t);
   };
+  if (new URLSearchParams(window.location.search).get('sent') === '1') {
+    statusEl.className = 'form-status ok';
+    statusEl.textContent = 'Thank you! We received your details and will call you back during working hours (Mon–Sat, 10 AM to 6 PM).';
+    if (window.history && history.replaceState) {
+      history.replaceState(null, '', window.location.pathname + '#contact');
+    }
+  }
   waBtn.addEventListener('click', () => {
     if (!v('n')) { document.getElementById('n').reportValidity(); return; }
     window.open(buildWaUrl(), '_blank', 'noopener');
   });
-  f.addEventListener('submit', async e => {
-    e.preventDefault();
-    statusEl.className = 'form-status';
-    statusEl.textContent = '';
+  f.addEventListener('submit', () => {
     cbBtn.disabled = true;
     cbBtn.textContent = 'Sending...';
-    try {
-      const res = await fetch('https://formsubmit.co/ajax/tenderbandhu@flyingfoxretail.in', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          name: v('n'),
-          phone: v('p'),
-          firm: v('f') || '-',
-          service: v('s'),
-          message: v('m') || '-',
-          _cc: 'tenderbandhu@gmail.com',
-          _subject: 'New enquiry from tenderbandhu.in',
-          _template: 'table'
-        })
-      });
-      if (!res.ok) throw new Error('submit_failed');
-      statusEl.className = 'form-status ok';
-      statusEl.textContent = 'Thank you! We received your details and will call you back during working hours (Mon–Sat, 10 AM to 6 PM).';
-      f.reset();
-    } catch {
-      statusEl.className = 'form-status err';
-      statusEl.innerHTML = 'Could not send right now. Please tap <a href="' + buildWaUrl() + '" target="_blank" rel="noopener">Send on WhatsApp</a> or call <a href="tel:+919264440314">+91 92644 40314</a>.';
-    } finally {
-      cbBtn.disabled = false;
-      cbBtn.textContent = 'Request a callback';
-    }
   });
 }
 </script>
