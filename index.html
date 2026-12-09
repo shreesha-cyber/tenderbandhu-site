@@ -246,14 +246,14 @@
       <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
       <div class="two">
         <div><label for="n">Your name *</label><input id="n" name="name" autocomplete="name" required></div>
-        <div><label for="p">Phone / WhatsApp *</label><input id="p" name="phone" type="tel" autocomplete="tel" placeholder="+91 98XXXXXXXX" required></div>
+        <div><label for="p">Phone / WhatsApp (10 digits) *</label><input id="p" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile, e.g. 98XXXXXXXX" required></div>
       </div>
       <div class="two">
+        <div><label for="e">Email ID (optional)</label><input id="e" name="email" type="email" autocomplete="email" placeholder="you@firm.com"></div>
         <div><label for="f">Firm name</label><input id="f" name="firm" autocomplete="organization"></div>
-        <div><label for="s">What do you need?</label>
-          <select id="s" name="service"><option>GeM registration</option><option>GeM bid / Reverse auction</option><option>CCL / Coal India e-tender</option><option>Jharkhand e-tender</option><option>Monthly plan</option><option>Udyam / GST / LEI / IEC / FSSAI / Labour / Project report</option><option>Other</option></select>
-        </div>
       </div>
+      <label for="s">What do you need?</label>
+      <select id="s" name="service"><option>GeM registration</option><option>GeM bid / Reverse auction</option><option>CCL / Coal India e-tender</option><option>Jharkhand e-tender</option><option>Monthly plan</option><option>Udyam / GST / LEI / IEC / FSSAI / Labour / Project report</option><option>Other</option></select>
       <label for="m">Message</label><textarea id="m" name="message" rows="3" placeholder="Bid number, what you sell, or your question"></textarea>
       <div class="form-actions">
         <button class="btn btn-orange" type="submit" id="cbBtn">Request a callback</button>
@@ -301,30 +301,58 @@
   const f = document.getElementById('waform');
   const waBtn = document.getElementById('waBtn');
   const cbBtn = document.getElementById('cbBtn');
+  const phoneInput = document.getElementById('p');
   const statusEl = document.getElementById('formStatus');
   const SHEET_URL = 'https://script.google.com/macros/s/AKfycby5eQMoCFW7o2mPdLQkRwd1xIOKuTqAcas-rWC_UST-Z1faHUK8xps8FK8HDajDp8tGMg/exec';
   const v = id => document.getElementById(id).value.trim();
+
+  const normalizePhone = (raw) => {
+    let d = raw.replace(/\D/g, '');
+    if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+    else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+    return d;
+  };
+  const validatePhone = () => {
+    const digits = normalizePhone(phoneInput.value);
+    if (!/^[6-9]\d{9}$/.test(digits)) {
+      phoneInput.setCustomValidity('Please enter a valid 10-digit Indian mobile number (e.g. 98XXXXXXXX).');
+      return false;
+    }
+    phoneInput.setCustomValidity('');
+    return true;
+  };
+  phoneInput.addEventListener('input', () => phoneInput.setCustomValidity(''));
+
   const logToSheet = (channel) => {
+    const cleanPhone = normalizePhone(v('p'));
+    const parts = [];
+    if (channel === 'WhatsApp') parts.push('[WhatsApp]');
+    if (v('e')) parts.push('Email: ' + v('e'));
+    if (v('m')) parts.push(v('m'));
     const params = new URLSearchParams({
       name: v('n'),
-      phone: v('p'),
+      phone: cleanPhone || v('p'),
+      email: v('e'),
       firm: v('f'),
       service: v('s'),
-      message: channel === 'WhatsApp' ? ('[WhatsApp] ' + (v('m') || '')).trim() : v('m')
+      message: parts.join(' | ')
     });
     return fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: params }).catch(() => {});
   };
   const buildWaUrl = () => {
-    const t = `Hi TenderBandhu, I am ${v('n')}${v('f') ? ' from ' + v('f') : ''}${v('p') ? ' (Phone: ' + v('p') + ')' : ''}. I need help with: ${v('s')}.${v('m') ? ' ' + v('m') : ''}`;
+    const cleanPhone = normalizePhone(v('p')) || v('p');
+    const t = `Hi TenderBandhu, I am ${v('n')}${v('f') ? ' from ' + v('f') : ''}${cleanPhone ? ' (Phone: ' + cleanPhone + ')' : ''}${v('e') ? ' (Email: ' + v('e') + ')' : ''}. I need help with: ${v('s')}.${v('m') ? ' ' + v('m') : ''}`;
     return 'https://wa.me/919264440314?text=' + encodeURIComponent(t);
   };
   waBtn.addEventListener('click', () => {
-    if (!v('n')) { document.getElementById('n').reportValidity(); return; }
+    validatePhone();
+    if (!f.reportValidity()) return;
     logToSheet('WhatsApp');
     window.open(buildWaUrl(), '_blank', 'noopener');
   });
   f.addEventListener('submit', async e => {
     e.preventDefault();
+    validatePhone();
     if (!f.reportValidity()) return;
     statusEl.className = 'form-status';
     statusEl.textContent = '';
@@ -334,6 +362,7 @@
     const timer = setTimeout(() => ctrl.abort(), 12000);
     try {
       const fd = new FormData(f);
+      fd.set('phone', normalizePhone(v('p')));
       const sheetPromise = logToSheet('Callback');
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
