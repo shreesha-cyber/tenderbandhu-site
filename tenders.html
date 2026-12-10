@@ -28,7 +28,7 @@
 <meta name="twitter:image" content="https://tenderbandhu.in/og-image.png">
 <meta name="theme-color" content="#0a1f4d">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261210b">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -42,7 +42,7 @@
 </div></header>
 
 <main>
-<section class="hero3"><div class="ph"><img src="https://images.unsplash.com/photo-1686671473259-08eb7a2aa397?auto=format&amp;fit=crop&amp;w=2000&amp;q=70" alt="Daily government tenders across GeM, CPPP, Jharkhand and Coal India" fetchpriority="high" decoding="async"></div><div class="wrap" style="padding-bottom:clamp(80px,9vw,120px)"><div style="max-width:760px">
+<section class="hero3"><div class="ph"><img src="https://images.unsplash.com/photo-1686671473259-08eb7a2aa397?auto=format&amp;fit=crop&amp;w=2000&amp;q=70" srcset="https://images.unsplash.com/photo-1686671473259-08eb7a2aa397?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1686671473259-08eb7a2aa397?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1686671473259-08eb7a2aa397?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1686671473259-08eb7a2aa397?auto=format&amp;fit=crop&amp;w=2000&amp;q=70 2000w" sizes="100vw" alt="Daily government tenders across GeM, CPPP, Jharkhand and Coal India" fetchpriority="high" decoding="async"></div><div class="wrap" style="padding-bottom:clamp(80px,9vw,120px)"><div style="max-width:760px">
   <span class="pill pill-glass"><i></i>Private service. Not a government website.</span>
   <h1>Daily tender updates, <em>in one place.</em></h1>
   <p class="lead">New government tenders from GeM, the Central Public Procurement Portal, Jharkhand e-tender and CCL / Coal India. Updated every morning. Copy any bid number or tap "Help me bid" to get started.</p>
@@ -116,6 +116,7 @@ const fmtINR=n=>n==null?"":"₹"+Number(n).toLocaleString("en-IN");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||"")?u:"#";
 let DATA={updated:null,sources:[],tenders:[]};
+const PAGE=20;let SHOWN=PAGE;
 
 function render(){
   const q=document.getElementById("q").value.trim().toLowerCase();
@@ -138,7 +139,8 @@ function render(){
   const list=document.getElementById("list");
   if(!DATA.tenders.length){list.innerHTML='<div class="empty"><b>No tenders yet.</b><br>The list fills in after the first daily update.</div>';return}
   if(!rows.length){list.innerHTML='<div class="empty">No tender matches these filters.</div>';return}
-  list.innerHTML=rows.map(t=>{
+  const more=rows.length-SHOWN;
+  list.innerHTML=rows.slice(0,SHOWN).map(t=>{
     const close=t.closing?new Date(t.closing).getTime():0;
     const soon=close&&close-now<3*864e5;
     return `<div class="t ${SRC_CLASS[t.source]||""}">
@@ -161,10 +163,11 @@ function render(){
         ${t.ref?`<button type="button" class="copy-btn" data-ref="${esc(t.ref)}">Copy Bid No.</button>`:""}
         <a class="help" href="https://wa.me/919264440314?text=${encodeURIComponent("Help me bid: "+(t.ref||t.title))}" target="_blank" rel="noopener">Help me bid</a>
       </div>
-    </div>`}).join("");
+    </div>`}).join("")+(more>0?`<button type="button" class="more-btn" id="moreBtn">Show ${Math.min(PAGE,more)} more (${more} left)</button>`:"");
 }
 
 document.getElementById("list").addEventListener("click", async e => {
+  if (e.target.closest(".more-btn")) { SHOWN += PAGE; render(); return; }
   const btn = e.target.closest(".copy-btn");
   if (!btn) return;
   const ref = btn.getAttribute("data-ref");
@@ -182,7 +185,7 @@ document.getElementById("list").addEventListener("click", async e => {
 
 document.getElementById("clearFilters").addEventListener("click", () => {
   ["q","src","state","days"].forEach(id => document.getElementById(id).value = "");
-  render();
+  SHOWN = PAGE; render();
 });
 
 function fill(){
@@ -193,7 +196,7 @@ function fill(){
   document.getElementById("srclist").innerHTML=DATA.sources.map(s=>`<li><b>${esc(s.name)}</b>${esc(s.what)} <a href="${safeUrl(s.url)}" target="_blank" rel="noopener">Open portal</a></li>`).join("");
   render();
 }
-["q","src","state","days"].forEach(id=>document.getElementById(id).addEventListener("input",render));
+["q","src","state","days"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{SHOWN=PAGE;render()}));
 fetch("tenders.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{DATA=d;fill()}).catch(()=>fill());
 </script>
 </body>

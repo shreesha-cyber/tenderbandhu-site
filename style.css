@@ -569,3 +569,17 @@ body{font-size:16.5px}
 /* home page tender cards are links */
 a.tcard{display:block;text-decoration:none;color:inherit}
 a.tcard:hover b{text-decoration:underline}
+
+/* phone fixes 10 Dec */
+.tile.g2{background:linear-gradient(135deg,#c2410c,#9a3412)}
+.tile.g2 p{color:#fff}
+.more-btn{display:block;margin:18px auto 0;min-height:44px;padding:10px 22px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font:700 15px Inter,sans-serif;cursor:pointer}
+.more-btn:hover{background:var(--sky)}
+@media (max-width:600px){
+  .wa-float{display:none}
+  .row .fee-cta .ask{font-size:14px;padding:10px 16px;min-height:44px;display:inline-flex;align-items:center}
+  .follow{gap:12px}
+  .fcard{flex-direction:row;justify-content:space-between;padding:16px 18px;text-align:left;flex-wrap:wrap;gap:4px 12px}
+  .fcard img{display:none}
+  .fcard b{font-size:17px}
+}
