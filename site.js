@@ -36,6 +36,12 @@
     });
   }
 
+  /* Close the More menu after a choice or a click outside */
+  document.querySelectorAll('.nav .more').forEach(d => {
+    d.querySelectorAll('a').forEach(a => a.addEventListener('click', () => d.removeAttribute('open')));
+    document.addEventListener('click', e => { if (d.open && !d.contains(e.target)) d.removeAttribute('open'); });
+  });
+
   /* Show compact floating WhatsApp button only after scrolling past the hero */
   const waFloat = document.querySelector('.wa-float');
   if (waFloat) {
