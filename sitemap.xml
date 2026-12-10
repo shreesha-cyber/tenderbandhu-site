@@ -1,14 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tenderbandhu.in/</loc></url>
-  <url><loc>https://tenderbandhu.in/hindi.html</loc></url>
-  <url><loc>https://tenderbandhu.in/tenders.html</loc></url>
-  <url><loc>https://tenderbandhu.in/gem-registration-ranchi.html</loc></url>
-  <url><loc>https://tenderbandhu.in/gem-bid-help.html</loc></url>
-  <url><loc>https://tenderbandhu.in/ccl-tender-help.html</loc></url>
-  <url><loc>https://tenderbandhu.in/jharkhand-tender-help.html</loc></url>
-  <url><loc>https://tenderbandhu.in/udyam-registration-ranchi.html</loc></url>
-  <url><loc>https://tenderbandhu.in/project-report-ranchi.html</loc></url>
-  <url><loc>https://tenderbandhu.in/privacy.html</loc></url>
-  <url><loc>https://tenderbandhu.in/terms.html</loc></url>
+  <url><loc>https://tenderbandhu.in/</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://tenderbandhu.in/hindi.html</loc><lastmod>2026-12-10</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://tenderbandhu.in/tenders.html</loc><lastmod>2026-12-10</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://tenderbandhu.in/gem-registration-ranchi.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://tenderbandhu.in/gem-registration-jharkhand.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://tenderbandhu.in/gem-bid-help.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tenderbandhu.in/ccl-tender-help.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://tenderbandhu.in/jharkhand-tender-help.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://tenderbandhu.in/udyam-registration-ranchi.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tenderbandhu.in/gst-registration-ranchi.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tenderbandhu.in/project-report-ranchi.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://tenderbandhu.in/privacy.html</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://tenderbandhu.in/terms.html</loc><lastmod>2026-12-10</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>
