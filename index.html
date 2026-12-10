@@ -178,21 +178,17 @@
     <div class="row"><div><b>e-Tender (Jharkhand or Coal India portal)</b><span>Eligibility check, technical file, BOQ entry, upload</span></div><div class="fee">₹3,000 to ₹7,500 a bid</div></div>
     <div class="row"><div><b>Works tender (large)</b><span>Full file, pre-bid queries, review of terms</span></div><div class="fee">From ₹15,000</div></div>
   </div>
-  <div class="success-callout rv">
-    <p><strong>Want a lower starting fee?</strong> Ask about our success-fee option, where part of the fee is paid only when you win the order.</p>
-    <a href="https://wa.me/919264440314?text=Hi%20TenderBandhu%2C%20please%20share%20details%20of%20your%20success-fee%20option." target="_blank" rel="noopener">Ask about success-fee pricing &rarr;</a>
-  </div>
 </div></section>
 
 <section class="band band-sky" id="updates"><div class="wrap tband">
   <div class="rv">
     <div class="head" style="margin-bottom:24px"><span class="eyebrow">Tender updates</span><h2>New tenders, <em>every morning</em></h2><p>We list open tenders from GeM, CPPP, Jharkhand e-tender and CCL / Coal India across Jharkhand, Chhattisgarh, MP and Odisha. Find one you like, then tap "Help me bid".</p></div>
-    <a class="btn btn-orange" href="tenders.html">See tender updates</a>
+    <a class="btn btn-orange" href="tenders.html" id="home-tenders-btn">See all open tenders</a>
   </div>
-  <div class="tlist rv" role="img" aria-label="Example tender cards">
-    <div class="tcard"><b>Supply of LED street lights</b><div class="meta"><span class="tag tag-gem">GeM</span><span>Example</span></div></div>
-    <div class="tcard"><b>Repair of rural road, 2 km</b><div class="meta"><span class="tag tag-jh">Jharkhand e-tender</span><span>Example</span></div></div>
-    <div class="tcard"><b>Hiring of tippers for coal transport</b><div class="meta"><span class="tag tag-ccl">Coal India</span><span>Example</span></div></div>
+  <div class="tlist rv" id="home-tenders" aria-label="Open tenders from our tender updates">
+    <a class="tcard" href="tenders.html"><b>Repairing of two head drive pulleys and two non-drive pulleys of belt conveyors of main plant, Kedla Washery</b><div class="meta"><span class="tag tag-ccl">Coal India</span><span>CCL, Ramgarh, Jharkhand</span><span>Closes 21 Dec 2026</span></div></a>
+    <a class="tcard" href="tenders.html"><b>Manpower Outsourcing Services</b><div class="meta"><span class="tag tag-gem">GeM</span><span>Ministry of Education, Jharkhand</span><span>Closes 19 Dec 2026</span></div></a>
+    <a class="tcard" href="tenders.html"><b>Welding Electrode - Covered Arc</b><div class="meta"><span class="tag tag-gem">GeM</span><span>Coal India Limited, Jharkhand</span><span>Closes 18 Dec 2026</span></div></a>
   </div>
 </div></section>
 
@@ -418,6 +414,28 @@
     }
   });
 }
+</script>
+<script>
+(function(){
+  var box=document.getElementById('home-tenders'); if(!box||!window.fetch) return;
+  var esc=function(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+  var day=function(d){return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'});};
+  var tag={gem:['tag-gem','GeM'],coalindia:['tag-ccl','Coal India'],jharkhand:['tag-jh','Jharkhand e-tender'],cppp:['tag-blue','CPPP']};
+  fetch('tenders.json',{cache:'no-cache'}).then(function(r){return r.json();}).then(function(d){
+    var now=Date.now(), min=now+3*864e5;
+    var all=(d.tenders||[]).filter(function(t){return t.closing&&new Date(t.closing).getTime()>now;});
+    var btn=document.getElementById('home-tenders-btn'); if(btn&&all.length) btn.textContent='See all '+all.length+' open tenders';
+    var pool=all.filter(function(t){return new Date(t.closing).getTime()>min;})
+      .sort(function(a,b){return (a.state==='Jharkhand'?0:1)-(b.state==='Jharkhand'?0:1)||new Date(a.closing)-new Date(b.closing);});
+    var picks=[], want=[function(t){return t.source!=='gem';},function(t){return t.category==='Services';},function(t){return t.category==='Goods';}];
+    want.forEach(function(f){var t=pool.find(function(x){return f(x)&&picks.indexOf(x)<0;}); if(t) picks.push(t);});
+    pool.forEach(function(t){if(picks.length<3&&picks.indexOf(t)<0) picks.push(t);});
+    if(!picks.length) return;
+    box.innerHTML=picks.map(function(t){var g=tag[t.source]||['tag-blue',t.source];
+      var where=[t.organisation,t.location||t.state].filter(Boolean).join(', ');
+      return '<a class="tcard" href="tenders.html"><b>'+esc(t.title)+'</b><div class="meta"><span class="tag '+g[0]+'">'+esc(g[1])+'</span><span>'+esc(where)+'</span><span>Closes '+esc(day(t.closing))+'</span></div></a>';}).join('');
+  }).catch(function(){});
+})();
 </script>
 </body>
 </html>

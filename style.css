@@ -565,3 +565,7 @@ body{font-size:16.5px}
 .tquote .who-meta{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .tquote .who-meta b{display:block;color:var(--navy);font-size:15.5px}
 @media (max-width:760px){.tgrid{grid-template-columns:1fr}}
+
+/* home page tender cards are links */
+a.tcard{display:block;text-decoration:none;color:inherit}
+a.tcard:hover b{text-decoration:underline}
