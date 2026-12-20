@@ -51,4 +51,30 @@
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
+
+  /* Google Ads conversion + GA4 enquiry measurement.
+     Fires on tap/submit only; never blocks or delays navigation,
+     and silently does nothing if gtag is blocked. */
+  const track = (sendTo, gaEvent) => {
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'conversion', { send_to: sendTo });
+    window.gtag('event', gaEvent);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (/^https?:\/\/wa\.me\//i.test(href) ||
+        (/^https?:\/\/(www\.)?whatsapp\.com\//i.test(href) && !/whatsapp\.com\/channel/i.test(href))) {
+      track('AW-18624523300/icAKCOWS2tAdEKTY7rBF', 'whatsapp_click');
+    } else if (/^tel:/i.test(href)) {
+      track('AW-18624523300/qrL_CJ664tAdEKTY7rBF', 'call_click');
+    }
+  });
+  const waForm = document.getElementById('waform');
+  if (waForm) {
+    waForm.addEventListener('submit', () => {
+      track('AW-18624523300/oh7ZCKG64tAdEKTY7rBF', 'generate_lead');
+    });
+  }
 })();
